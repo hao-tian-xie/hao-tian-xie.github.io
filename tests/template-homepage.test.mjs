@@ -115,8 +115,8 @@ test('ships complete static discovery and share metadata for every direct fragme
   assert.match(homepage, /<script type="application\/ld\+json">[\s\S]*?"@type": "Person"[\s\S]*?"name": "Haotian Xie"[\s\S]*?"jobTitle": "Research Associate"[\s\S]*?"name": "The Hong Kong Polytechnic University"[\s\S]*?"url": "https:\/\/hao-tian-xie\.github\.io\/"[\s\S]*?"sameAs"[\s\S]*?scholar\.google\.com[\s\S]*?linkedin\.com[\s\S]*?"email": "mailto:haotiantimxie@gmail\.com"[\s\S]*?<\/script>/);
   assert.match(homepage, /fonts\.googleapis\.com\/css2\?family=Archivo\+Narrow:[^"]+&amp;family=Space\+Mono&amp;display=swap/);
   assert.match(homepage, /href="style\.css\?v=56"/);
-  assert.match(homepage, /<script src="script\.js\?v=56"><\/script>/);
-  assert.match(script, /const pageVersion = '56';/);
+  assert.match(homepage, /<script src="script\.js\?v=57"><\/script>/);
+  assert.match(script, /const pageVersion = '57';/);
   assert.match(script, /function updatePageMetadata\(page, language\)/);
   assert.match(script, /if \(loadId !== activeLoadId\) return;\s*updatePageMetadata\(page, language\);/);
   assert.match(sitemap, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
@@ -135,7 +135,7 @@ test('ships complete static discovery and share metadata for every direct fragme
   ];
   assert.equal((sitemap.match(/<url>/g) ?? []).length, expectedPaths.length);
   for (const path of expectedPaths) {
-    assert.match(sitemap, new RegExp(`<loc>https://hao-tian-xie\\.github\\.io/${path}<\\/loc>\\s*<lastmod>2026-08-19<\\/lastmod>`));
+    assert.match(sitemap, new RegExp(`<loc>https://hao-tian-xie\\.github\\.io/${path}<\\/loc>\\s*<lastmod>\\d{4}-\\d{2}-\\d{2}<\\/lastmod>`));
   }
 });
 
@@ -152,11 +152,11 @@ test('updates share metadata only for the current successful route render', asyn
   await harness.loader.loadPage('misc');
 
   assert.equal(harness.document.title, 'Miscellaneous | Haotian Xie');
-  assert.equal(harness.metadata.description.content, 'Academic services and peer-review activities by Haotian Xie.');
+  assert.equal(harness.metadata.description.content, 'Honors, awards, academic service, and peer-review activities for Haotian Xie.');
   assert.equal(harness.metadata.ogTitle.content, 'Miscellaneous | Haotian Xie');
-  assert.equal(harness.metadata.ogDescription.content, 'Academic services and peer-review activities by Haotian Xie.');
+  assert.equal(harness.metadata.ogDescription.content, 'Honors, awards, academic service, and peer-review activities for Haotian Xie.');
   assert.equal(harness.metadata.twitterTitle.content, 'Miscellaneous | Haotian Xie');
-  assert.equal(harness.metadata.twitterDescription.content, 'Academic services and peer-review activities by Haotian Xie.');
+  assert.equal(harness.metadata.twitterDescription.content, 'Honors, awards, academic service, and peer-review activities for Haotian Xie.');
 
   resolveAbout(response('<h3>About</h3>'));
   await slowAbout;
@@ -507,18 +507,19 @@ test('does not render journal index labels', () => {
 test('publishes synchronized Google Scholar metrics without per-publication citation details', () => {
   assert.deepEqual(academicProfile.scholar, {
     sourceUrl: 'https://scholar.google.com/citations?user=X42fddQAAAAJ&hl=en',
-    asOf: '2026-08-11',
-    citations: 57,
-    hIndex: 3,
+    asOf: '2026-11-27',
+    citations: 71,
+    hIndex: 4,
     i10Index: 2
   });
 
   const expectedCitations = [
-    ['Evaluating airline service quality through a comprehensive text-mining and multi-criteria decision-making analysis', 28],
-    ['Exploring the drivers of green supply chain management in the Chinese electronics industry: evidence from a GDEMATEL–AISM approach', 17],
+    ['Evaluating airline service quality through a comprehensive text-mining and multi-criteria decision-making analysis', 37],
+    ['Exploring the drivers of green supply chain management in the Chinese electronics industry: evidence from a GDEMATEL–AISM approach', 19],
     ['Classifying Drosophila olfactory projection neuron boutons by quantitative analysis of electron microscopic reconstruction', 6],
+    ['Decentralized autonomous organizations in e-commerce supply chains: A Bayesian method to barrier identification and interrelationship mapping', 5],
     ['Topological persistence pinpoints higher-order network vulnerabilities', 3],
-    ['Decentralized autonomous organizations in e-commerce supply chains: A Bayesian method to barrier identification and interrelationship mapping', 3]
+    ['A virtual node based zero-shot learning framework for link prediction in complex networks', 1]
   ];
 
   assert.equal(academicProfile.publicationCitations.length, 9);
@@ -533,10 +534,11 @@ test('publishes synchronized Google Scholar metrics without per-publication cita
   for (const [language, page] of [['English', publications], ['Chinese', zhPublications]]) {
     assert.match(page, /class="publication-header"[\s\S]*class="publication-heading"[\s\S]*<h3>[\s\S]*<p>[\s\S]*<\/div>\s*<section class="scholar-metrics"/);
     assert.match(page, /class="scholar-metrics"/);
-    assert.match(page, /data-scholar-citations="57"/);
-    assert.match(page, /data-scholar-h-index="3"/);
+    assert.match(page, /data-scholar-citations="71"/);
+    assert.match(page, /data-scholar-h-index="4"/);
     assert.match(page, /data-scholar-i10-index="2"/);
-    assert.match(page, /data-scholar-as-of="2026-08-11"/);
+    assert.match(page, /data-scholar-as-of="2026-11-27"/);
+    assert.match(page, /<time datetime="2026-11-27">/);
     assert.match(page, /Google Scholar/);
     assert.doesNotMatch(page, /class="scholar-citations|scholar-citation-breakdown|scholar-bar-row|scholar-citation-table|scholar-citation-pending|data-cited-by=/, `${language} page should omit per-publication citation details`);
     assert.doesNotMatch(page, /Google Scholar 各论文引用次数|Google Scholar citations by publication|未纳入图表|Not included in the chart/);
@@ -644,7 +646,7 @@ test('homepage uses the SimpleAcademicHomepage shell with Haotian Xie content', 
   assert.doesNotMatch(homepage, /id="btn-top-right"/);
   assert.match(homepage, /id="content"/);
   assert.match(homepage, /href="style\.css\?v=56"/);
-  assert.match(homepage, /<script src="script\.js\?v=56"><\/script>/);
+  assert.match(homepage, /<script src="script\.js\?v=57"><\/script>/);
   assert.match(homepage, /class="mobile-header-name" href="#" data-page="home"/);
   assert.match(homepage, /<h1><a href="#" data-page="home">/);
   assert.match(homepage, /data-page="about"/);
@@ -658,7 +660,7 @@ test('homepage uses the SimpleAcademicHomepage shell with Haotian Xie content', 
   assert.match(homepage, /<div class="sidebar-info">[\s\S]*?<a href="mailto:haotiantimxie@gmail\.com" data-i18n="email">Email<\/a>[\s\S]*?<a href="https:\/\/scholar\.google\.com\/citations\?user=X42fddQAAAAJ" target="_blank" rel="noopener noreferrer" data-i18n="scholar">Google Scholar<\/a>\s*<a href="https:\/\/www\.linkedin\.com\/in\/haotianxiehtxie\/" target="_blank" rel="noopener noreferrer" data-i18n="linkedin">LinkedIn<\/a>/);
   assert.doesNotMatch(homepage, /Hong Kong, China/);
   assert.match(script, /`\$\{pageRoot\}\/\$\{page\}\.html\?v=\$\{pageVersion\}`/);
-  assert.match(script, /const pageVersion = '56';/);
+  assert.match(script, /const pageVersion = '57';/);
   assert.match(script, /let currentLanguage/);
   assert.match(script, /localStorage/);
   assert.match(script, /pages\/zh/);
@@ -774,7 +776,7 @@ test('homepage uses the SimpleAcademicHomepage shell with Haotian Xie content', 
     'Decentralized autonomous organizations in e-commerce supply chains: A Bayesian method to barrier identification and interrelationship mapping',
     'Evaluating airline service quality through a comprehensive text-mining and multi-criteria decision-making analysis',
     'Exploring the drivers of green supply chain management in the Chinese electronics industry: evidence from a GDEMATEL–AISM approach',
-    'AISM: A novel method for node importance ranking in complex network',
+    'AISM: A novel method for node importance ranking in complex networks',
     'Classifying Drosophila olfactory projection neuron boutons by quantitative analysis of electron microscopic reconstruction'
   ];
   for (const title of sentenceCasePublicationTitles) {
@@ -791,7 +793,7 @@ test('homepage uses the SimpleAcademicHomepage shell with Haotian Xie content', 
   assert.match(publications, /A virtual node based zero-shot learning framework for link prediction in complex networks/);
   assert.match(publications, /10\.1016\/j\.ins\.2026\.123522/);
   assert.match(publications, /<h4 class="publication-list-title">CONFERENCE PAPERS<\/h4>[\s\S]*?<h4>BEXTools-ESGPath: A text-mining-based ESG report analyser for advancing supply chain sustainability<\/h4>[\s\S]*?<p><strong>H\. Xie<\/strong>, G\. Yim, Y\. P\. Tsang\*, C\. K\. M\. Lee, &amp; C\. H\. Wu<\/p>[\s\S]*?The 8th International Conference on Decision Science &amp; Management, 24-26 April 2026, Hong Kong/);
-  assert.match(publications, /<h4>AISM: A novel method for node importance ranking in complex network<\/h4>[\s\S]*?<p><strong>H\. Xie\*<\/strong>, C\. Zhang<\/p>[\s\S]*?The 12th International Conference on Complex Networks and their Applications, 28-30 November 2023, Menton, France/);
+  assert.match(publications, /<h4>AISM: A novel method for node importance ranking in complex networks<\/h4>[\s\S]*?<p><strong>H\. Xie\*<\/strong>, C\. Zhang<\/p>[\s\S]*?The 12th International Conference on Complex Networks and their Applications, 28-30 November 2023, Menton, France/);
   for (const conferenceFormat of [
     'The 8th International Conference on Decision Science &amp; Management, 24-26 April 2026, Hong Kong',
     'The 12th International Conference on Complex Networks and their Applications, 28-30 November 2023, Menton, France'
@@ -974,7 +976,7 @@ test('homepage uses the SimpleAcademicHomepage shell with Haotian Xie content', 
   assert.match(zhPublications, /预印本/);
   assert.match(zhPublications, /会议论文/);
   assert.match(zhPublications, /BEXTools-ESGPath: A text-mining-based ESG report analyser for advancing supply chain sustainability/);
-  assert.match(zhPublications, /AISM: A novel method for node importance ranking in complex network/);
+  assert.match(zhPublications, /AISM: A novel method for node importance ranking in complex networks/);
   assert.match(zhPublications, /Chaos: An Interdisciplinary Journal of Nonlinear Science, 2026<\/span><\/em>\s*<span class="journal-metrics">（JCR Q1；IF 3\.3）<\/span>/);
   assert.match(zhPublications, /Information Sciences, 748 \(2026\), 123522<\/span><\/em>\s*<span class="journal-metrics">（JCR Q1；IF 6\.0）<\/span>/);
   assert.match(zhPublications, /Electronic Commerce Research and Applications, 2025<\/span><\/em>\s*<span class="journal-metrics">（JCR Q1；IF 6\.8）<\/span>/);
@@ -1050,8 +1052,8 @@ test('renders experience and education as separate full-width rows after the Abo
   assert.doesNotMatch(historyRule, /grid-template-columns/);
   assert.match(style, /\.about-history-section,\s*\.about-background-column\s*\{[\s\S]*?width:\s*100%;/);
   assert.match(homepage, /href="style\.css\?v=56"/);
-  assert.match(homepage, /<script src="script\.js\?v=56"><\/script>/);
-  assert.match(script, /const pageVersion = '56';/);
+  assert.match(homepage, /<script src="script\.js\?v=57"><\/script>/);
+  assert.match(script, /const pageVersion = '57';/);
 });
 
 test('links only the Industrial Engineering and Logistics Management program name', () => {

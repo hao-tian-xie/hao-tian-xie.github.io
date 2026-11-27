@@ -2,7 +2,7 @@
 
 const links = document.querySelectorAll('a[data-page]');
 const content = document.getElementById('content');
-const pageVersion = '56';
+const pageVersion = '57';
 const languageStorageKey = 'site-language';
 const routePages = new Set(['home', 'about', 'publications', 'misc']);
 const publicationFilters = new Set(['selected', 'all', 'conference']);
@@ -194,7 +194,7 @@ const pageMetadata = {
     },
     misc: {
       title: 'Miscellaneous | Haotian Xie',
-      description: 'Academic services and peer-review activities by Haotian Xie.'
+      description: 'Honors, awards, academic service, and peer-review activities for Haotian Xie.'
     }
   },
   zh: {
@@ -212,7 +212,7 @@ const pageMetadata = {
     },
     misc: {
       title: '其他 | 谢昊天',
-      description: '谢昊天的学术服务与同行评审经历。'
+      description: '谢昊天的荣誉与奖项、学术服务及同行评审经历。'
     }
   }
 };

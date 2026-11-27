@@ -1,9 +1,9 @@
 {
   "scholar": {
     "sourceUrl": "https://scholar.google.com/citations?user=X42fddQAAAAJ&hl=en",
-    "asOf": "2026-08-11",
-    "citations": 57,
-    "hIndex": 3,
+    "asOf": "2026-11-27",
+    "citations": 71,
+    "hIndex": 4,
     "i10Index": 2
   },
   "publicationCitations": [
@@ -23,25 +23,25 @@
       "key": "doi:10.1016/j.ins.2026.123522",
       "title": "A virtual node based zero-shot learning framework for link prediction in complex networks",
       "year": 2026,
-      "citedBy": null
+      "citedBy": 1
     },
     {
       "key": "doi:10.1016/j.elerap.2025.101533",
     "title": "Decentralized autonomous organizations in e-commerce supply chains: A Bayesian method to barrier identification and interrelationship mapping",
       "year": 2025,
-      "citedBy": 3
+      "citedBy": 5
     },
     {
       "key": "doi:10.1016/j.jairtraman.2024.102655",
       "title": "Evaluating airline service quality through a comprehensive text-mining and multi-criteria decision-making analysis",
       "year": 2024,
-      "citedBy": 28
+      "citedBy": 37
     },
     {
       "key": "doi:10.1016/j.clscn.2023.100110",
     "title": "Exploring the drivers of green supply chain management in the Chinese electronics industry: evidence from a GDEMATEL–AISM approach",
       "year": 2023,
-      "citedBy": 17
+      "citedBy": 19
     },
     {
       "key": "doi:10.1016/j.isci.2022.104180",
@@ -56,8 +56,8 @@
       "citedBy": null
     },
     {
-      "key": "title:aism: a novel method for node importance ranking in complex network",
-      "title": "AISM: A novel method for node importance ranking in complex network",
+      "key": "title:aism: a novel method for node importance ranking in complex networks",
+      "title": "AISM: A novel method for node importance ranking in complex networks",
       "year": 2023,
       "citedBy": null
     }
