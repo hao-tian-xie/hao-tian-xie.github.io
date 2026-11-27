@@ -115,8 +115,8 @@ test('ships complete static discovery and share metadata for every direct fragme
   assert.match(homepage, /<script type="application\/ld\+json">[\s\S]*?"@type": "Person"[\s\S]*?"name": "Haotian Xie"[\s\S]*?"jobTitle": "Research Associate"[\s\S]*?"name": "The Hong Kong Polytechnic University"[\s\S]*?"url": "https:\/\/hao-tian-xie\.github\.io\/"[\s\S]*?"sameAs"[\s\S]*?scholar\.google\.com[\s\S]*?linkedin\.com[\s\S]*?"email": "mailto:haotiantimxie@gmail\.com"[\s\S]*?<\/script>/);
   assert.match(homepage, /fonts\.googleapis\.com\/css2\?family=Archivo\+Narrow:[^"]+&amp;family=Space\+Mono&amp;display=swap/);
   assert.match(homepage, /href="style\.css\?v=56"/);
-  assert.match(homepage, /<script src="script\.js\?v=57"><\/script>/);
-  assert.match(script, /const pageVersion = '57';/);
+  assert.match(homepage, /<script src="script\.js\?v=58"><\/script>/);
+  assert.match(script, /const pageVersion = '58';/);
   assert.match(script, /function updatePageMetadata\(page, language\)/);
   assert.match(script, /if \(loadId !== activeLoadId\) return;\s*updatePageMetadata\(page, language\);/);
   assert.match(sitemap, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
@@ -646,7 +646,7 @@ test('homepage uses the SimpleAcademicHomepage shell with Haotian Xie content', 
   assert.doesNotMatch(homepage, /id="btn-top-right"/);
   assert.match(homepage, /id="content"/);
   assert.match(homepage, /href="style\.css\?v=56"/);
-  assert.match(homepage, /<script src="script\.js\?v=57"><\/script>/);
+  assert.match(homepage, /<script src="script\.js\?v=58"><\/script>/);
   assert.match(homepage, /class="mobile-header-name" href="#" data-page="home"/);
   assert.match(homepage, /<h1><a href="#" data-page="home">/);
   assert.match(homepage, /data-page="about"/);
@@ -660,7 +660,7 @@ test('homepage uses the SimpleAcademicHomepage shell with Haotian Xie content', 
   assert.match(homepage, /<div class="sidebar-info">[\s\S]*?<a href="mailto:haotiantimxie@gmail\.com" data-i18n="email">Email<\/a>[\s\S]*?<a href="https:\/\/scholar\.google\.com\/citations\?user=X42fddQAAAAJ" target="_blank" rel="noopener noreferrer" data-i18n="scholar">Google Scholar<\/a>\s*<a href="https:\/\/www\.linkedin\.com\/in\/haotianxiehtxie\/" target="_blank" rel="noopener noreferrer" data-i18n="linkedin">LinkedIn<\/a>/);
   assert.doesNotMatch(homepage, /Hong Kong, China/);
   assert.match(script, /`\$\{pageRoot\}\/\$\{page\}\.html\?v=\$\{pageVersion\}`/);
-  assert.match(script, /const pageVersion = '57';/);
+  assert.match(script, /const pageVersion = '58';/);
   assert.match(script, /let currentLanguage/);
   assert.match(script, /localStorage/);
   assert.match(script, /pages\/zh/);
@@ -1052,8 +1052,8 @@ test('renders experience and education as separate full-width rows after the Abo
   assert.doesNotMatch(historyRule, /grid-template-columns/);
   assert.match(style, /\.about-history-section,\s*\.about-background-column\s*\{[\s\S]*?width:\s*100%;/);
   assert.match(homepage, /href="style\.css\?v=56"/);
-  assert.match(homepage, /<script src="script\.js\?v=57"><\/script>/);
-  assert.match(script, /const pageVersion = '57';/);
+  assert.match(homepage, /<script src="script\.js\?v=58"><\/script>/);
+  assert.match(script, /const pageVersion = '58';/);
 });
 
 test('links only the Industrial Engineering and Logistics Management program name', () => {
